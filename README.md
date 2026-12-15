@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # CampusFind — Student Lost & Found System
 ### React + Express + Node.js + **Firebase Firestore**
 
@@ -133,3 +134,7 @@ Firestore has no regex/full-text search, so the browse page filters by type/cate
 
 ---
 CampusFind — Student Lost & Found System · University of Vavuniya · Designed & Developed by Nethmi
+=======
+# CampusFind-UOV
+This website most helpfull for university student, lecturer and people who lost their items can easily find through this website.
+>>>>>>> 83de43592a3fbfc59e1763848dcc09078989b950
