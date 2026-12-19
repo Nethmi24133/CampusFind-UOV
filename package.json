@@ -1,0 +1,16 @@
+{
+  "name": "campusfind-mern-firebase",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CampusFind - Student Lost & Found System (React + Express + Node.js + Firebase Firestore) for the University of Vavuniya",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n server,client -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "emulator": "npx firebase-tools emulators:start --only firestore --project campusfind-local",
+    "build": "npm run build --prefix client",
+    "start": "npm run start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0"
+  }
+}

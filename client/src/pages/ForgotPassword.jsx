@@ -1,0 +1,5 @@
+import { useState } from 'react';
+import { Link } from 'react-router-dom';
+import { api } from '../api/client.js';
+import { useFlash } from '../context/FlashContext.jsx';
+export default function ForgotPassword(){ const [email,setEmail]=useState(''); const [busy,setBusy]=useState(false); const {flash}=useFlash(); async function submit(e){e.preventDefault();setBusy(true);try{const r=await api.post('/api/auth/forgot-password',{email});flash(r.message,'success');}catch(x){flash(x.message,'error')}finally{setBusy(false)}} return <section className="section auth-section"><div className="container form-container"><div className="form-card"><span className="eyebrow">Account recovery</span><h1>Forgot password?</h1><p className="muted">Enter your registered email. If an account exists, we will send a secure reset link.</p><form onSubmit={submit}><label>Email *</label><input type="email" required autoComplete="email" value={email} onChange={e=>setEmail(e.target.value)}/><button className="btn primary full" disabled={busy}>{busy?'Sending…':'Send reset link'}</button></form><p className="form-note"><Link to="/login">Back to login</Link></p></div></div></section>}

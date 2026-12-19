@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+server/uploads/*
+!server/uploads/.gitkeep
+*.log
+serviceAccountKey*.json
+*.pem
+*.p12
+firebase-debug.log
