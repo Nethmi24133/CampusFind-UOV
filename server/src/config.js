@@ -24,11 +24,20 @@ export const config = {
   cookieSecure: isProduction && process.env.COOKIE_SECURE !== 'false',
   adminEmail: (process.env.ADMIN_EMAIL || 'admin@campusfind.local').trim().toLowerCase(),
   adminPassword: process.env.ADMIN_PASSWORD || 'Admin123!',
-  appUrl: env('APP_URL'),
-  smtp: { host: env('SMTP_HOST'), port: Number(env('SMTP_PORT') || 587), secure: env('SMTP_SECURE') === 'true', user: env('SMTP_USER'), pass: env('SMTP_PASS'), from: env('SMTP_FROM') },
   uploadDir: path.join(SERVER_ROOT, 'uploads'),
   clientDist: path.resolve(SERVER_ROOT, '..', 'client', 'dist'),
   maxUploadBytes: 5 * 1024 * 1024,
+  // Outgoing e-mail (password-reset codes). Leave empty in development: the code is then
+  // printed in the server terminal instead of being e-mailed.
+  smtp: {
+    host: env('SMTP_HOST'),
+    port: Number(env('SMTP_PORT')) || 587,
+    secure: env('SMTP_SECURE') === 'true',
+    user: env('SMTP_USER'),
+    // Gmail shows app passwords as "abcd efgh ijkl mnop" - the spaces are not part of the password
+    pass: env('SMTP_HOST').includes('gmail') ? env('SMTP_PASS').replace(/\s+/g, '') : env('SMTP_PASS'),
+    from: env('SMTP_FROM'),
+  },
   firebase: {
     projectId: env('FIREBASE_PROJECT_ID'),
     clientEmail: env('FIREBASE_CLIENT_EMAIL'),

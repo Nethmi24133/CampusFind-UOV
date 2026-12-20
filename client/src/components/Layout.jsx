@@ -22,7 +22,7 @@ export default function Layout() {
   useEffect(() => {
     setMenuOpen(false);
     window.scrollTo(0, 0);
-    refresh();
+    refresh(); // keep the notification badge fresh when the student moves around
   }, [pathname, refresh]);
 
   // Handle logout
@@ -50,6 +50,7 @@ export default function Layout() {
 
           {/* Mobile Actions */}
           <div className="nav-actions-mobile">
+
             <button
               className="theme-btn"
               type="button"
@@ -68,6 +69,7 @@ export default function Layout() {
             >
               ☰
             </button>
+
           </div>
 
           {/* Navigation */}
@@ -105,26 +107,16 @@ export default function Layout() {
               </NavLink>
             )}
 
-            {/* Notifications and Password (students and admins) */}
+            {/* Notifications (students and administrators) */}
             {isLoggedIn && (
-              <>
-                <NavLink to="/change-password">
-                  Change Password
-                </NavLink>
-
-                <NavLink to="/notifications" className="nav-notifications">
-                  Notifications
-                </NavLink>
-
+              <NavLink to="/notifications" className="nav-notifications">
+                Notifications
                 {unread > 0 && (
-                  <span
-                    className="bell-badge"
-                    aria-label={`${unread} unread`}
-                  >
+                  <span className="bell-badge" aria-label={`${unread} unread`}>
                     {unread > 9 ? '9+' : unread}
                   </span>
                 )}
-              </>
+              </NavLink>
             )}
 
             {/* Login / Logout */}
@@ -163,6 +155,7 @@ export default function Layout() {
 
         {/* Flash Messages */}
         <div className="toast-area" aria-live="polite">
+
           {messages.map((m) => (
             <div
               key={m.id}
@@ -180,6 +173,7 @@ export default function Layout() {
               </button>
             </div>
           ))}
+
         </div>
 
         {/* Page Content */}

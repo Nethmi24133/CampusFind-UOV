@@ -33,7 +33,12 @@ async function loadUser(req) {
   if (!token) return null;
   try {
     const payload = jwt.verify(token, config.jwtSecret);
-    return await getUserById(payload.sub);
+    const user = await getUserById(payload.sub);
+    // A password reset logs the account out everywhere: older sessions are refused.
+    if (user?.passwordChangedAt && payload.iat < Math.floor(Date.parse(user.passwordChangedAt) / 1000)) {
+      return null;
+    }
+    return user;
   } catch {
     return null;
   }

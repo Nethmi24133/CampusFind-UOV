@@ -36,6 +36,9 @@ Use 5–10 real items across at least 3 locations (Library, ICT Centre, Cafeteri
 | 8 | Admin enters a **wrong** code | Handover is refused | |
 | 9 | Student tries admin pages / another student's claim | Access refused | |
 | 10 | Use the app on a phone (portrait) | Layout is usable; dark mode works | |
+| 11 | Login → *Forgot password?* with a registered e-mail | A 6-digit code arrives by e-mail (check Spam); the code page opens | |
+| 12 | Enter a wrong code, then the right code, then a new password | Wrong code refused; right code accepted; login works with the new password only | |
+| 13 | Ask for a code with an e-mail that is **not** registered | Same message as for a real e-mail, but no e-mail is sent | |
 
 ## 4. Measure (put these numbers in your report)
 

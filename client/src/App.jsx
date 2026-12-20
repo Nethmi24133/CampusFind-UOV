@@ -1,14 +1,12 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import Layout from './components/Layout.jsx';
 import RequireAuth from './components/RequireAuth.jsx';
 import Home from './pages/Home.jsx';
 import Items from './pages/Items.jsx';
 import ItemDetail from './pages/ItemDetail.jsx';
 import Login from './pages/Login.jsx';
-import ForgotPassword from './pages/ForgotPassword.jsx';
-import ResetPassword from './pages/ResetPassword.jsx';
-import ChangePassword from './pages/ChangePassword.jsx';
 import Register from './pages/Register.jsx';
+import ForgotPassword from './pages/ForgotPassword.jsx';
 import ReportItem from './pages/ReportItem.jsx';
 import Dashboard from './pages/Dashboard.jsx';
 import AdminDashboard from './pages/AdminDashboard.jsx';
@@ -23,10 +21,10 @@ export default function App() {
         <Route path="items" element={<Items />} />
         <Route path="item/:id" element={<ItemDetail />} />
         <Route path="login" element={<Login />} />
-        <Route path="forgot-password" element={<ForgotPassword />} />
-        <Route path="reset-password" element={<ResetPassword />} />
-        <Route path="change-password" element={<RequireAuth><ChangePassword /></RequireAuth>} />
         <Route path="register" element={<Register />} />
+        <Route path="forgot-password" element={<ForgotPassword />} />
+        {/* old e-mail-link address: send people to the new code-based page */}
+        <Route path="reset-password" element={<Navigate to="/forgot-password" replace />} />
 
         <Route
           path="report/:type"

@@ -2,7 +2,7 @@
 import { signToken } from '../src/middleware/auth.js';
 import { errorHandler } from '../src/middleware/errors.js';
 
-export async function call(router, method, url, { user, body = {} } = {}) {
+export async function call(router, method, url, { user, body = {}, token } = {}) {
   const req = {
     method,
     url,
@@ -10,11 +10,19 @@ export async function call(router, method, url, { user, body = {} } = {}) {
     query: {},
     body,
     headers: {},
-    cookies: user ? { campusfind_token: signToken(user) } : {},
+    cookies: token ? { campusfind_token: token } : user ? { campusfind_token: signToken(user) } : {},
   };
   const res = {
     statusCode: 200,
     payload: undefined,
+    _finish() {}, // replaced while a route chain is running
+    cookies: {},
+    cookie(name, value) {
+      this.cookies[name] = value;
+    },
+    clearCookie(name) {
+      this.cookies[name] = null;
+    },
     status(code) {
       this.statusCode = code;
       return this;
@@ -30,5 +38,5 @@ export async function call(router, method, url, { user, body = {} } = {}) {
   } catch (err) {
     errorHandler(err, req, res, () => {});
   }
-  return { status: res.statusCode, body: res.payload };
+  return { status: res.statusCode, body: res.payload, cookies: res.cookies };
 }

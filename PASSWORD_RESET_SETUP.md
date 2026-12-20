@@ -1,55 +1,66 @@
-# CampusFind password reset setup
+# Forgot password: e-mail code setup
 
-This update adds:
-- `Forgot password?` on the login page, using a one-time reset token emailed to the account address.
-- A reset page at `/reset-password`.
-- An authenticated Change Password page linked in the navigation.
-- Reset tokens are stored as SHA-256 hashes, expire after 30 minutes, and can only be used once. Passwords are stored with bcrypt.
+CampusFind has **no "change password" page**. Instead:
 
-## 1. Install the new server dependency
+- A student who knows the password just logs in.
+- A student who **forgot** it uses **Login → "Forgot password?"**:
+  1. enter the account e-mail → a **6-digit code** is e-mailed,
+  2. enter the code → it is verified,
+  3. choose a new password (minimum 8 characters) → back to the login page.
 
-From the project root:
+The code expires after **10 minutes**, can be used **once**, allows **5 wrong guesses**, and a new code can be requested once per minute.
+After a reset, every old login session of that account stops working.
 
-```powershell
-cd server
-npm install
+## A. Try it without any e-mail account (development)
+
+If `SMTP_*` is empty in `server/.env`, nothing is e-mailed. The server **prints the code in the terminal** where `npm run dev` runs:
+
+```text
+[password reset - DEV] code for student@gmail.com: 482916
 ```
 
-The server now uses `nodemailer` for SMTP email delivery.
+Type that code on the website. This is only for development; in production (`NODE_ENV=production`) the server refuses to run the reset without SMTP.
 
-## 2. Configure SMTP
+## B. Send real e-mails with Gmail (step by step)
 
-Edit `server/.env` and add values from your SMTP provider. Do not share this file or commit it.
+Use a Gmail address made for the project (for example `campusfind.uov@gmail.com`), not your personal one.
 
-```env
-APP_URL=http://localhost:5173
-SMTP_HOST=your-provider-smtp-host
-SMTP_PORT=587
-SMTP_SECURE=false
-SMTP_USER=your-smtp-username
-SMTP_PASS=your-smtp-password-or-app-password
-SMTP_FROM=CampusFind <verified-sender@your-domain.com>
-```
+1. Open <https://myaccount.google.com/security> and turn on **2-Step Verification** (required by Google).
+2. Open <https://myaccount.google.com/apppasswords>.
+3. Name it `CampusFind` and click **Create**. Google shows a 16-letter **app password** (like `abcd efgh ijkl mnop`). Copy it. This is **not** your normal Gmail password.
+4. Add these lines to `server/.env` (spaces in the app password are fine):
 
-For production, set `APP_URL` to your deployed website URL and use your provider's verified sender address. Gmail typically requires an App Password with 2-Step Verification; do not use your normal Gmail password.
+   ```env
+   SMTP_HOST=smtp.gmail.com
+   SMTP_PORT=465
+   SMTP_SECURE=true
+   SMTP_USER=campusfind.uov@gmail.com
+   SMTP_PASS=abcd efgh ijkl mnop
+   SMTP_FROM=CampusFind <campusfind.uov@gmail.com>
+   ```
 
-## 3. Run the app
+5. Stop the server (`Ctrl + C`) and start it again with `npm run dev`. The terminal must say:
 
-From the project root:
+   ```text
+   Password-reset e-mail: SMTP ready (smtp.gmail.com)
+   ```
 
-```powershell
-npm run dev
-```
+6. Test: Login → **Forgot password?** → enter a registered student e-mail → check the inbox (and **Spam**) for "Your CampusFind password reset code".
 
-## 4. Test
+Other providers (Outlook, Brevo, SendGrid, university mail) work too: use their SMTP host, port (`465` + `SMTP_SECURE=true`, or `587` + `SMTP_SECURE=false`), user and password.
 
-- Login page -> Forgot password? -> enter a registered email -> open the email link -> set a new password.
-- While logged in, use Change Password in the navigation. The user must provide the current password; after a successful change they are logged out and must log in again.
+## Troubleshooting
 
-If SMTP is not configured, the forgot-password endpoint returns a configuration error for an existing account. Configure SMTP before testing email reset.
+| Problem | Fix |
+|---|---|
+| Terminal says `Invalid login` / `535` | You used the normal Gmail password. Create an **app password** (step 3). |
+| No e-mail arrives | Check Spam. Wait 60 seconds before asking again. Look at the server terminal for `[password reset] could not send e-mail:`. |
+| "Password reset e-mail is not set up yet" | `NODE_ENV=production` but `SMTP_*` is empty. Fill them in. |
+| Changed `.env` but nothing changed | Restart the server. `.env` is read only when it starts. |
 
-## Important security notes
+## Security notes
 
-- Keep `server/.env` and `server/serviceAccountKey.json` private. They are intentionally not included in this source archive; copy your own local versions into the project.
-- Verify the service account belongs to the Firebase project you intend to use.
-- Never expose SMTP credentials, Firebase private keys, or passwords in screenshots or chat.
+- The code is never stored: only a keyed hash (HMAC with `JWT_SECRET`). Keep `JWT_SECRET` private and long.
+- The page gives the **same answer** for registered and unknown e-mails, so it cannot be used to find out who has an account.
+- Never share `server/.env` or `server/serviceAccountKey.json` (do not zip them, do not send them in chat). If one was shared, create a new key / app password and delete the old one.
+- Old files from the previous link-based version: delete `client/src/pages/ChangePassword.jsx` and `client/src/pages/ResetPassword.jsx` (they are no longer used).

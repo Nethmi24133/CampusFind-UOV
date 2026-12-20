@@ -21,6 +21,15 @@ async function main() {
   const { createApp } = await import('./app.js');
   await ensureAdmin();
 
+  const { mailConfigured } = await import('./utils/mailer.js');
+  console.log(
+    mailConfigured()
+      ? `Password-reset e-mail: SMTP ready (${config.smtp.host})`
+      : config.isProduction
+        ? 'WARNING: SMTP is not configured - password-reset e-mails cannot be sent (see PASSWORD_RESET_SETUP.md).'
+        : 'Password-reset e-mail: SMTP not configured -> reset codes will be printed in this terminal (development mode).'
+  );
+
   createApp().listen(config.port, () => {
     console.log(`CampusFind API running on http://localhost:${config.port}`);
   });

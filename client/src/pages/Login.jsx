@@ -37,7 +37,7 @@ export default function Login() {
             <input type="email" required autoComplete="email" value={email} onChange={(e) => setEmail(e.target.value)} />
             <label>Password *</label>
             <input type="password" required autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
-            <p className="form-note"><Link to="/forgot-password">Forgot password?</Link></p>
+            <p className="form-note forgot-link"><Link to="/forgot-password">Forgot password?</Link></p>
             <button className="btn primary full" type="submit" disabled={busy}>
               {busy ? 'Logging in…' : 'Login'}
             </button>

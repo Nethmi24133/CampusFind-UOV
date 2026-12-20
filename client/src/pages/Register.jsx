@@ -41,7 +41,7 @@ export default function Register() {
             <label>Email *</label>
             <input type="email" required autoComplete="email" value={form.email} onChange={set('email')} />
             <label>Password *</label>
-            <input type="password" required minLength={6} autoComplete="new-password" value={form.password} onChange={set('password')} />
+            <input type="password" required minLength={8} autoComplete="new-password" value={form.password} onChange={set('password')} />
             <button className="btn primary full" type="submit" disabled={busy}>
               {busy ? 'Creating account…' : 'Create Account'}
             </button>

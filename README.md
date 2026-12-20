@@ -20,7 +20,7 @@ Private details are stored in a separate Firestore collection (`itemSecrets`), t
 - Frontend: React 18, React Router, Vite, JavaScript
 - Backend: Node.js and Express REST API
 - Database: Firebase Firestore (Firebase Admin SDK)
-- Authentication: bcrypt password hashing and JWT in an HTTP-only cookie
+- Authentication: bcrypt password hashing and JWT in an HTTP-only cookie; forgotten passwords are reset with a 6-digit code sent by e-mail (Nodemailer / SMTP) — see [`PASSWORD_RESET_SETUP.md`](PASSWORD_RESET_SETUP.md)
 - Image storage: local `server/uploads/` by default, or Firebase Storage when configured
 
 The browser communicates with the Express API. Firestore rules deny direct client access; the server uses the Firebase Admin SDK.

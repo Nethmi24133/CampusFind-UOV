@@ -1,47 +1,47 @@
 
 :root {
-    --bg: #f5f7fb;
+    --bg: #faf6f8;
     --surface: #ffffff;
-    --surface-2: #eef3f9;
-    --text: #172237;
-    --muted: #66758c;
-    --border: #dbe3ee;
-    --primary: #2457d6;
-    --primary-strong: #1842ad;
-    --primary-soft: #eaf0ff;
-    --gold: #b88222;
-    --danger: #b63c47;
-    --danger-soft: #fff0f1;
-    --success: #24704c;
-    --success-soft: #e9f7ef;
+    --surface-2: #f5edf1;
+    --text: #2b1a24;
+    --muted: #7a6571;
+    --border: #eadde4;
+    --primary: #72304f;
+    --primary-strong: #561f3a;
+    --primary-soft: #f7ebf1;
+    --gold: #b8872b;
+    --danger: #c23b2e;
+    --danger-soft: #fdeeec;
+    --success: #1f7a4d;
+    --success-soft: #e8f6ee;
     --warning: #8a5c00;
-    --warning-soft: #fff5d9;
-    --shadow: 0 18px 50px rgba(26, 47, 88, .09);
+    --warning-soft: #fff4d6;
+    --shadow: 0 18px 50px rgba(114, 48, 79, .10);
     --radius: 20px;
 
-    /* CampusFind logo colour */
-    --logo-maroon: #74334f;
+    /* CampusFind logo colour (the maroon square) - the whole theme is built around it */
+    --logo-maroon: #72304f;
 }
 
 html[data-theme="dark"] {
-    --bg: #0d1421;
-    --surface: #151e2e;
-    --surface-2: #1c2739;
-    --text: #edf3ff;
-    --muted: #aab7cb;
-    --border: #2a3850;
-    --primary: #8faeff;
-    --primary-strong: #b2c7ff;
-    --primary-soft: #202f52;
-    --gold: #e3bd72;
-    --danger: #ff9ba4;
-    --danger-soft: #3b2229;
+    --bg: #140c12;
+    --surface: #1e131b;
+    --surface-2: #281a24;
+    --text: #f7edf2;
+    --muted: #c4aebb;
+    --border: #3b2a35;
+    --primary: #e6a7c4;
+    --primary-strong: #f3c6da;
+    --primary-soft: #3a1f2d;
+    --gold: #e8c27a;
+    --danger: #ff9b8d;
+    --danger-soft: #3f201d;
     --success: #83d6aa;
     --success-soft: #18362a;
     --warning: #edca76;
     --warning-soft: #3c321b;
-    --shadow: 0 20px 60px rgba(0,0,0,.25);
-    --logo-maroon: #74334f;
+    --shadow: 0 20px 60px rgba(0,0,0,.35);
+    --logo-maroon: #72304f;
 }
 
 * {
@@ -578,7 +578,7 @@ html[data-theme="dark"] .badge.found {
 }
 
 html[data-theme="dark"] .btn.primary {
-    color: #101725;
+    color: #2a0f1d;
 }
 
 .btn.secondary {
@@ -1061,8 +1061,9 @@ th {
 .site-footer {
     margin-top: 48px;
     padding: 36px 0;
-    background: #0b1323;
-    color: #f2f6ff;
+    background: linear-gradient(135deg, #4a1a33, #2a0f1d);
+    color: #f7edf2;
+    border-top: 3px solid var(--gold);
 }
 
 .footer-grid {
@@ -1077,7 +1078,7 @@ th {
 
 .site-footer p {
     margin: 4px 0;
-    color: #b9c5d9;
+    color: #dcc6d2;
 }
 
 .footer-right {
@@ -1426,3 +1427,86 @@ nav .nav-cta.active {
     .handover-row input { width: 100px; }
     .handover-code { font-size: 1.6rem; }
 }
+
+/* ==========================================================================
+   Brand refresh - colours taken from the CampusFind logo
+   (maroon #72304f, warm gold accent, soft rose tints)
+   ========================================================================== */
+
+::selection { background: var(--primary); color: #fff; }
+html[data-theme="dark"] ::selection { color: #2a0f1d; }
+
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--gold) 75%, transparent); outline-offset: 2px; }
+
+/* header: maroon -> gold -> maroon accent line */
+.site-header { border-bottom: 0; box-shadow: 0 1px 0 var(--border), 0 10px 30px rgba(114, 48, 79, .07); }
+.site-header::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px;
+    background: linear-gradient(90deg, var(--primary), var(--gold) 55%, var(--primary));
+}
+
+/* hero */
+.hero {
+    background:
+        radial-gradient(circle at 90% 6%, color-mix(in srgb, var(--gold) 22%, transparent), transparent 34%),
+        radial-gradient(circle at 5% 0%, var(--primary-soft), transparent 48%),
+        linear-gradient(180deg, var(--primary-soft), var(--bg) 88%);
+}
+.hero h1 { color: var(--primary-strong); }
+.hero-panel { border-top: 4px solid var(--primary); }
+
+/* buttons */
+.btn { transition: transform .15s ease, box-shadow .15s ease, filter .15s ease; }
+.btn:hover:not(:disabled) { transform: translateY(-1px); }
+.btn.primary {
+    background: linear-gradient(135deg, var(--primary), var(--primary-strong));
+    box-shadow: 0 8px 20px color-mix(in srgb, var(--primary) 28%, transparent);
+}
+html[data-theme="dark"] .btn.primary { background: linear-gradient(135deg, var(--primary-strong), var(--primary)); }
+.btn.secondary { border: 1px solid color-mix(in srgb, var(--primary) 22%, transparent); }
+.nav-cta { background: linear-gradient(135deg, var(--primary), var(--primary-strong)); }
+html[data-theme="dark"] .nav-cta { color: #2a0f1d !important; }
+
+/* cards */
+.item-card, .claim-card, .stat-card { transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease; }
+.item-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--primary) 35%, var(--border)); }
+.form-card { border-top: 4px solid var(--primary); }
+.stat-card strong { color: var(--primary); }
+
+/* form fields */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--primary) 16%, transparent);
+}
+
+/* ---- forgot-password page ---- */
+.forgot-link { text-align: right; margin: 6px 0 16px; }
+.steps-indicator { list-style: none; display: flex; gap: 6px; padding: 0; margin: 20px 0 24px; }
+.steps-indicator li {
+    position: relative; flex: 1; display: flex; flex-direction: column; align-items: center; gap: 7px;
+    font-size: .74rem; font-weight: 700; color: var(--muted); text-align: center;
+}
+.steps-indicator li span {
+    width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%;
+    background: var(--surface-2); border: 2px solid var(--border); font-size: .85rem; position: relative; z-index: 1;
+}
+.steps-indicator li:not(:last-child)::after {
+    content: ''; position: absolute; top: 15px; left: calc(50% + 20px); right: calc(-50% + 20px); height: 2px; background: var(--border);
+}
+.steps-indicator li.active { color: var(--primary); }
+.steps-indicator li.active span { background: var(--primary); border-color: var(--primary); color: var(--surface); }
+.steps-indicator li.done span { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+.steps-indicator li.done:not(:last-child)::after { background: var(--success); }
+
+.code-input {
+    text-align: center; font-size: 2rem; font-weight: 800; letter-spacing: .5em; padding-left: calc(.5em + 14px);
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; color: var(--primary);
+}
+.step-links { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 16px; }
+.link-btn { background: none; border: 0; padding: 0; font: inherit; font-weight: 700; color: var(--primary); cursor: pointer; }
+.link-btn:hover:not(:disabled) { text-decoration: underline; }
+.link-btn:disabled { color: var(--muted); cursor: default; }
+.check-row { display: flex; align-items: center; gap: 8px; font-weight: 600; margin: 12px 0; }
+.check-row input { width: auto; margin: 0; }
+.field-hint { display: block; margin-top: 4px; color: var(--muted); }
