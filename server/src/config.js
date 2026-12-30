@@ -18,6 +18,9 @@ const env = (name) => (process.env[name] || '').trim();
 export const config = {
   isProduction,
   port: Number(process.env.PORT) || 5000,
+  // Number of proxies in front of the server, so rate limits count each visitor's own IP.
+  // 0 = none (local development). Hosting platforms such as Render need at least 1.
+  trustProxy: Number(process.env.TRUST_PROXY) || (isProduction ? 1 : 0),
   jwtSecret: process.env.JWT_SECRET || 'dev-only-secret-change-me',
   jwtExpiresIn: '7d',
   cookieMaxAgeMs: 7 * 24 * 60 * 60 * 1000,

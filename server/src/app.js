@@ -16,6 +16,7 @@ export function createApp() {
   const app = express();
 
   app.disable('x-powered-by');
+  app.set('trust proxy', config.trustProxy);
   app.use(
     helmet({
       crossOriginResourcePolicy: { policy: 'same-site' },
