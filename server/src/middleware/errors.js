@@ -12,7 +12,7 @@ export function errorHandler(err, _req, res, _next) {
     const tooLarge = err.code === 'LIMIT_FILE_SIZE';
     return res
       .status(tooLarge ? 413 : 400)
-      .json({ message: tooLarge ? 'Image is too large. Maximum size is 5 MB.' : err.message });
+      .json({ message: tooLarge ? 'Image is too large. Please choose a smaller photo.' : err.message });
   }
   if (err instanceof HttpError) {
     return res.status(err.status).json({ message: err.message });

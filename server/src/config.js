@@ -19,7 +19,7 @@ export const config = {
   isProduction,
   port: Number(process.env.PORT) || 5000,
   // Number of proxies in front of the server, so rate limits count each visitor's own IP.
-  // 0 = none (local development). Hosting platforms such as Render need at least 1.
+  // 0 = none (local development). Hosting platforms such as Vercel need at least 1.
   trustProxy: Number(process.env.TRUST_PROXY) || (isProduction ? 1 : 0),
   jwtSecret: process.env.JWT_SECRET || 'dev-only-secret-change-me',
   jwtExpiresIn: '7d',
@@ -29,7 +29,8 @@ export const config = {
   adminPassword: process.env.ADMIN_PASSWORD || 'Admin123!',
   uploadDir: path.join(SERVER_ROOT, 'uploads'),
   clientDist: path.resolve(SERVER_ROOT, '..', 'client', 'dist'),
-  maxUploadBytes: 5 * 1024 * 1024,
+  // Photos live in Firestore documents (1 MB limit); the browser shrinks them before upload.
+  maxUploadBytes: 900 * 1024,
   // Outgoing e-mail (password-reset codes). Leave empty in development: the code is then
   // printed in the server terminal instead of being e-mailed.
   smtp: {

@@ -2,9 +2,10 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import { api, useMeta } from '../api/client.js';
 import { useFlash } from '../context/FlashContext.jsx';
+import { shrinkPhoto } from '../utils/shrinkPhoto.js';
 import NotFound from './NotFound.jsx';
 
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = 20 * 1024 * 1024; // before shrinking
 const EMPTY = {
   title: '',
   category: '',
@@ -45,14 +46,26 @@ export default function ReportItem() {
   const isFound = type === 'found';
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
-  function onFile(e) {
-    const file = e.target.files?.[0] || null;
+  async function onFile(e) {
+    const input = e.target;
+    const file = input.files?.[0] || null;
     if (file && file.size > MAX_BYTES) {
-      flash('Image is too large. Maximum size is 5 MB.', 'error');
-      e.target.value = '';
+      flash('Image is too large. Maximum size is 20 MB.', 'error');
+      input.value = '';
       return setImage(null);
     }
-    setImage(file);
+    if (!file) return setImage(null);
+
+    setBusy(true); // no publishing until the photo is ready
+    try {
+      setImage(await shrinkPhoto(file));
+    } catch {
+      flash('This photo could not be read. Please choose another one.', 'error');
+      input.value = '';
+      setImage(null);
+    } finally {
+      setBusy(false);
+    }
   }
 
   async function onSubmit(e) {
@@ -173,7 +186,7 @@ export default function ReportItem() {
             )}
 
             <button className="btn primary full" type="submit" disabled={busy}>
-              {busy ? 'Publishing…' : `Publish ${isFound ? 'Found' : 'Lost'} Report`}
+              {busy ? 'Please wait…' : `Publish ${isFound ? 'Found' : 'Lost'} Report`}
             </button>
           </form>
         </div>

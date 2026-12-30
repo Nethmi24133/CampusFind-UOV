@@ -11,7 +11,7 @@ const ALLOWED = {
 };
 
 // The file is kept in memory, validated, then saved by utils/storage.js
-// (local disk or Firebase Storage).
+// (Firestore or Firebase Storage).
 export const uploadImage = multer({
   storage: multer.memoryStorage(),
   limits: { fileSize: config.maxUploadBytes, files: 1 },

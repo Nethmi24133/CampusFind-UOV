@@ -8,6 +8,7 @@
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",
     "seed:admin": "node src/seedAdmin.js",
+    "reset:admin": "node src/resetAdmin.js",
     "test": "node --import ./test/register.js --test"
   },
   "engines": {

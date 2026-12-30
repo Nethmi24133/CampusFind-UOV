@@ -21,7 +21,7 @@ Private details are stored in a separate Firestore collection (`itemSecrets`), t
 - Backend: Node.js and Express REST API
 - Database: Firebase Firestore (Firebase Admin SDK)
 - Authentication: bcrypt password hashing and JWT in an HTTP-only cookie; forgotten passwords are reset with a 6-digit code sent by e-mail (Nodemailer / SMTP) — see [`PASSWORD_RESET_SETUP.md`](PASSWORD_RESET_SETUP.md)
-- Image storage: local `server/uploads/` by default, or Firebase Storage when configured
+- Image storage: Firestore (`itemPhotos`) by default, or Firebase Storage when configured. The browser shrinks photos before upload
 
 The browser communicates with the Express API. Firestore rules deny direct client access; the server uses the Firebase Admin SDK.
 
@@ -75,7 +75,7 @@ copy server\.env.example server\.env
 
 See `server/.env.example`. Set a long, random `JWT_SECRET` and a unique administrator email/password before running the app. Do not use the example development credentials in a deployed environment.
 
-To use Firebase Storage, enable it in Firebase and set `FIREBASE_STORAGE_BUCKET`. Without that setting, uploaded images are saved to `server/uploads/`; ephemeral hosting disks may lose these files after restart.
+To use Firebase Storage, enable it in Firebase and set `FIREBASE_STORAGE_BUCKET`. Without that setting, photos are saved in the Firestore collection `itemPhotos`, so no hosting disk is needed.
 
 ## Build and production
 
@@ -85,6 +85,12 @@ npm start
 ```
 
 Set `NODE_ENV=production`, `JWT_SECRET`, Firebase credentials, `ADMIN_EMAIL` and a strong `ADMIN_PASSWORD` in the deployment environment. Use HTTPS in production.
+
+### Deploying to Vercel
+
+`vercel.json` serves the built React app and sends `/api/*` and `/uploads/*` to the Express app through `api/index.mjs`. Import the repository in Vercel and add `JWT_SECRET`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL` and `FIREBASE_PRIVATE_KEY` as environment variables. Do not set `FIREBASE_SERVICE_ACCOUNT_PATH` there.
+
+`ADMIN_PASSWORD` is only used when the administrator account is first created. To change it later, edit it in `server/.env` and run `npm run reset:admin --prefix server`.
 
 ## Claim workflow
 
@@ -116,6 +122,7 @@ Item statuses: `open → claim_pending → return_authorized → returned`.
 | `users` | auto | name, email, studentId, passwordHash, role |
 | `items` | auto | userId, type, title, category, color, location, itemDate, publicDescription, **verificationQuestion** (found), status |
 | `itemSecrets` | = item id | privateVerification (admin-only) |
+| `itemPhotos` | = photo file name | data (image bytes), createdAt |
 | `claims` | `itemId_userId` | verificationAnswer, status, adminNote, **events[]** (timeline), **handoverCode** (claimant only) |
 | `notifications` | auto | userId, type, title, message, link, read, createdAt |
 
@@ -153,7 +160,7 @@ CampusFind_UOV/
 │   │   ├── middleware/     # Authentication, upload and error middleware
 │   │   ├── routes/         # Auth, items, student and admin APIs
 │   │   └── utils/          # Storage and HTTP helpers
-│   ├── uploads/            # Local image storage (ignored by Git)
+│   ├── uploads/            # Older local photos (ignored by Git)
 │   └── .env.example
 ├── firebase.json
 ├── firestore.rules
